@@ -1,5 +1,6 @@
-import { defineStore } from "pinia";
+import { defineStore } from "pinia"
 import { ref } from 'vue'
+import { userGetUserInfo } from "@/api/user"
 // 用户模块 token setToken removeToken
 export const useUserStore = defineStore('user', () => {
   const token = ref('')
@@ -9,7 +10,15 @@ export const useUserStore = defineStore('user', () => {
   const removeToken = () => {
     token.value = ''
   }
-  return { token, setToken, removeToken }
+  const userInfo = ref({})
+  const getUser = async () => {
+    const res = await userGetUserInfo()
+    userInfo.value = res.data.data
+  }
+  const setUser = (obj) => {
+    userInfo.value = obj
+  }
+  return { token, setToken, getUser, userInfo,setUser }
 }, {
   persist: true
 })

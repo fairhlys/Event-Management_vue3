@@ -20,6 +20,14 @@ export default defineConfig([
       },
     },
   },
+   {
+     name: 'app/disable-no-undef-for-auto-import',
+     rules: {
+     'no-undef': 'off',   // 关闭 no-undef（最简单，推荐）
+     // 或者更精细，只关闭在 .vue 文件里（保留在纯 .js/.ts 里的检查）
+     // 'no-undef': ['error', { varsIgnorePattern: '^El[A-Z]' }] // 只忽略 El 开头的
+     },
+    },
 
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
